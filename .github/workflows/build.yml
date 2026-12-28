@@ -32,10 +32,20 @@ jobs:
           mkdir -p www
           if [ -f "index.html" ]; then cp index.html www/; fi
           npm install
+          npm install -D @capacitor/assets
           npx cap add android
+
+      - name: 5. Generate Otomatis Ikon & Splash Screen Android
+        run: |
+          mkdir -p resources
+          if [ -f "icon.png" ]; then cp icon.png resources/icon.png; fi
+          if [ -f "splash.png" ]; then cp splash.png resources/splash.png; fi
+          if [ -f "resources/icon.png" ] || [ -f "resources/splash.png" ]; then
+            npx capacitor-assets generate --android
+          fi
           npx cap sync android
 
-      - name: 5. Siapkan Keystore Tanda Tangan (Secrets atau Otomatis)
+      - name: 6. Siapkan Keystore Tanda Tangan (Secrets atau Otomatis)
         run: |
           if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
             echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/release.keystore
@@ -51,13 +61,13 @@ jobs:
               -dname "CN=AmandaStudio, OU=Dev, O=AmandaStudio, L=Jakarta, S=Jakarta, C=ID"
           fi
 
-      - name: 6. Build Release APK
+      - name: 7. Build Release APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
 
-      - name: 7. Sign & Zipalign Aplikasi-Ronda-Super APK
+      - name: 8. Sign & Zipalign Aplikasi-Ronda-Super APK
         run: |
           BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -n 1)
           UNSIGNED="android/app/build/outputs/apk/release/app-release-unsigned.apk"
@@ -77,7 +87,7 @@ jobs:
             --out "$OUTPUT_APK" \
             "$ALIGNED"
 
-      - name: 8. Simpan APK & Keystore ke Artifacts
+      - name: 9. Simpan APK & Keystore ke Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Aplikasi-Ronda-Super-Release
@@ -85,7 +95,7 @@ jobs:
             Aplikasi-Ronda-Super-signed.apk
             android/app/release.keystore
 
-      - name: 9. Publish GitHub Release Otomatis
+      - name: 10. Publish GitHub Release Otomatis
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
