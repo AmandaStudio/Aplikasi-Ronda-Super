@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sistem Absensi Ronda - AmandaStudio</title>
+  <style>
+
+/* Ruang aman di bawah halaman agar konten tidak tertutup banner */
+body {
+  padding-bottom: 65px; 
+}
+
+/* Wadah Sticky Banner di bagian bawah layar */
+.sticky-ad-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55px; /* Tinggi ideal untuk banner kecil 320x50 */
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Kotak ukuran standar Mobile Banner (320x50) */
+.ad-slot-box {
+  width: 320px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  font-size: 11px;
+  color: #888;
+}
+
+
+    :root {
+      --bg-page: #f2f4f8;
+      --text-dark: #1a2340;
+      --text-muted: #5a657d;
+      --card-radius: 18px;
+      --shadow-soft: 0 8px 20px rgba(24, 39, 75, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      padding: 16px;
+      padding-bottom: 36px;
+    }
+    /* BILAH STATUS PERAN LOGIN */
+    .role-bar {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-left: 5px solid #2563eb;
+    }
+
+    .role-info small {
+      display: block;
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .role-info strong {
+      font-size: 0.86rem;
+      color: #0f172a;
+    }
+
+    .btn-switch-role {
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* HEADER BANNER GRADASI */
+    .hero-banner {
+      background: linear-gradient(135deg, #6b1d9b 0%, #3a32a8 50%, #1d4ed8 100%);
+      border-radius: 20px;
+      padding: 22px 18px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-banner .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .hero-icons {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hero-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      text-align: left;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .hero-features div {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* JUDUL SECTION */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #162447;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* GRID 4 MENU UTAMA */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .menu-card {
+      border-radius: var(--card-radius);
+      padding: 18px 12px;
+      color: #ffffff;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 118px;
+    }
+
+    .menu-card:active { transform: scale(0.96); }
+    .menu-card .card-icon { font-size: 2rem; margin-bottom: 8px; line-height: 1; }
+    .menu-card .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .menu-card .card-sub { font-size: 0.72rem; opacity: 0.9; }
+
+    .card-teal { background: linear-gradient(135deg, #00bfa5 0%, #00796b 100%); }
+    .card-blue-pink { background: linear-gradient(135deg, #2563eb 0%, #db2777 100%); }
+    .card-purple { background: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%); }
+    .card-green { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+
+    /* BANNER LEBAR PENGINGAT / ALARM */
+    .alarm-banner {
+      background: linear-gradient(90deg, #ea580c 0%, #dc2626 100%);
+      border-radius: var(--card-radius);
+      padding: 16px 18px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .alarm-left { text-align: center; flex: 1.2; }
+    .alarm-left h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
+    .alarm-left p { font-size: 0.75rem; opacity: 0.92; }
+
+    .alarm-right {
+      text-align: center;
+      flex: 1;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      padding-left: 10px;
+    }
+
+    .alarm-right .alarm-label { font-size: 0.85rem; font-weight: 700; }
+    .alarm-right .alarm-time { font-size: 0.75rem; opacity: 0.9; margin-bottom: 6px; }
+
+    .btn-atur {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 5px 18px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* FOOTER AMANDASTUDIO */
+    .developer-footer {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      border: 2px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff),
+                        linear-gradient(90deg, #06b6d4, #eab308);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .developer-footer span { color: #0284c7; font-weight: 800; }
+    /* HALAMAN SUB-MENU */
+    .page-view { display: none; animation: fadeIn 0.2s ease; }
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-back {
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .top-bar h2 { font-size: 1.02rem; font-weight: 700; color: #162447; }
+
+    .box-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: #2563eb; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-success { background: linear-gradient(135deg, #059669, #047857); }
+    .btn-purple { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-struk {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .grid-2-btn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    /* ALERT & BADGE AKSES */
+    .lock-alert {
+      background: #fef3c7;
+      border: 1.5px dashed #f59e0b;
+      color: #92400e;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .readonly-notice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .unlock-badge {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* LIST ITEM */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+    }
+
+    .item-row:last-child { border-bottom: none; }
+    .item-info h4 { font-size: 0.9rem; color: #0f172a; margin-bottom: 2px; }
+    .item-info p { font-size: 0.75rem; color: #64748b; }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-hadir { background: #dcfce7; color: #15803d; }
+    .badge-izin { background: #fef9c3; color: #a16207; }
+    .badge-alpha { background: #fee2e2; color: #b91c1c; }
+
+    /* STATUS BUTTONS */
+    .status-btns { display: flex; gap: 5px; }
+    .status-btns button {
+      padding: 6px 9px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .st-h { background: #16a34a; }
+    .st-i { background: #d97706; }
+    .st-a { background: #dc2626; }
+
+    /* RINGKASAN KAS JIMPITAN */
+    .kas-summary-card {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kas-saldo-box {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 12px;
+    }
+
+    .kas-saldo-box span { font-size: 0.78rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kas-saldo-box h3 { font-size: 1.65rem; font-weight: 800; margin-top: 2px; }
+
+    .kas-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+    .kas-detail-item { background: rgba(255,255,255,0.12); padding: 8px; border-radius: 10px; }
+    .kas-detail-item small { display: block; font-size: 0.72rem; opacity: 0.9; }
+    .kas-detail-item strong { font-size: 0.95rem; }
+
+    /* STRUK SETORAN BENDAHARA RT */
+    .struk-paper {
+      background: #fffbeb;
+      border: 2px dashed #78716c;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      font-family: 'Courier New', Courier, monospace;
+      color: #1c1917;
+      margin-bottom: 14px;
+    }
+
+    .struk-header { text-align: center; border-bottom: 1px dashed #78716c; padding-bottom: 8px; margin-bottom: 10px; }
+    .struk-row { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; gap: 8px; }
+    .struk-total {
+      border-top: 1px dashed #78716c;
+      border-bottom: 1px dashed #78716c;
+      padding: 8px 0;
+      margin: 8px 0;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .struk-ttd { display: flex; justify-content: space-between; text-align: center; font-size: 0.75rem; margin-top: 14px; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .role-option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 0.88rem;
+    }
+
+    .role-option-btn:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.15rem; color: #1e293b; }
+    .stat-box span { font-size: 0.72rem; color: #64748b; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-struk-area, #printable-struk-area * { visibility: visible; }
+      #printable-struk-area { position: fixed; left: 0; top: 0; width: 100%; border: 1px solid #000; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ================= HOMESCREEN ================= -->
+    <div id="page-home" class="page-view active">
+      <!-- Status Akun / Peran Login -->
+      <div class="role-bar" id="role-bar-box">
+        <div class="role-info">
+          <small>Status Akses Aktif:</small>
+          <strong id="active-role-label">👤 Warga (Mode Lihat Daftar)</strong>
+        </div>
+        <button class="btn-switch-role" onclick="openLoginModal()">🔑 Ganti Login</button>
+      </div>
+
+      <!-- Header Banner -->
+      <div class="hero-banner">
+        <h1>Sistem Absensi Ronda</h1>
+        <div class="subtitle">Keamanan Lingkungan & Kas Jimpitan</div>
+        <div class="hero-icons">
+          <span>🔦</span>
+          <span>🛡️</span>
+          <span>💰</span>
+        </div>
+        <div class="hero-features">
+          <div>• Absensi Ronda Malam</div>
+          <div>• Input Hasil Jimpitan</div>
+          <div>• Akses Pengurus & Warga</div>
+          <div>• Struk Bendahara & Kas</div>
+        </div>
+      </div>
+
+      <!-- Menu Utama -->
+      <div class="section-title">MENU UTAMA</div>
+
+      <div class="menu-grid">
+        <!-- Kartu 1 -->
+        <div class="menu-card card-teal" onclick="openPage('page-absensi')">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Absensi & Jimpitan</div>
+          <div class="card-sub">Absen Hadir & Input Hasil</div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="menu-card card-blue-pink" onclick="openPage('page-jadwal')">
+          <div class="card-icon">🗓️</div>
+          <div class="card-title">Jadwal & Regu</div>
+          <div class="card-sub">Pembagian Hari Jaga</div>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="menu-card card-purple" onclick="openPage('page-warga')">
+          <div class="card-icon">🏘️</div>
+          <div class="card-title">Data Warga</div>
+          <div class="card-sub">Master Warga & ID</div>
+        </div>
+
+        <!-- Kartu 4 -->
+        <div class="menu-card card-green" onclick="openPage('page-rekap')">
+          <div class="card-icon">🧾</div>
+          <div class="card-title">Kas, Struk & Backup</div>
+          <div class="card-sub">Laporan RT & Export Data</div>
+        </div>
+      </div>
+
+      <!-- Banner Alarm / Pengingat -->
+      <div class="alarm-banner">
+        <div class="alarm-left">
+          <h3>Pengingat Jadwal & Kentongan Ronda</h3>
+          <p id="status-alarm-text">Alarm Nonaktif</p>
+        </div>
+        <div class="alarm-right">
+          <div class="alarm-label">Alarm Otomatis</div>
+          <div class="alarm-time" id="display-alarm-jam">Pukul 22:00</div>
+          <button class="btn-atur" onclick="openAlarmModal()">ATUR</button>
+        </div>
+      </div>
+
+      <!-- Footer Developer -->
+      <div class="developer-footer">
+        Aplikasi ini dikembangkan oleh <span>AmandaStudio</span>
+      </div>
+    </div>
+        <!-- ================= HALAMAN 1: ABSENSI & INPUT JIMPITAN ================= -->
+    <div id="page-absensi" class="page-view">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openPage('page-home')">← Menu</button>
+        <h2>Absensi & Hasil Jimpitan</h2>
+      </div>
+
+      <div class="box-card">
+        <div class="form-group">
+          <label>Tanggal Ronda (Sabtu Malam Minggu)</label>
+          <input type="date" id="absen-tanggal" class="form-control" onchange="renderAbsensiList()" />
+        </div>
+        <div class="form-group">
+          <label>Filter Regu / Minggu Jaga</label>
+          <select id="absen-filter-regu" class="form-control" onchange="renderAbsensiList()">
+            <option value="SEMUA">Semua Warga</option>
+            <option value="Minggu Ke-1">Regu Minggu Ke-1</option>
+            <option value="Minggu Ke-2">Regu Minggu Ke-2</option>
+            <option value="Minggu Ke-3">Regu Minggu Ke-3</option>
+            <option value="Minggu Ke-4">Regu Minggu Ke-4</option>
+            <option value="Minggu Ke-5">Regu Minggu Ke-5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Input Cepat ID Warga (Hadir)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="quick-id-input" class="form-control" placeholder="Ketik ID (cth: W01)..." />
+            <button class="btn-primary" style="width:auto; padding:0 16px;" onclick="absenById()">Hadir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h4 style="margin-bottom:8px; font-size:0.9rem;">1. Daftar Kehadiran Petugas Ronda</h4>
+        <div id="list-absensi-warga"></div>
+      </div>
+
+      <!-- PANEL INPUT JIMPITAN (TERKUNCI JIKA BELUM ADA YANG HADIR) -->
+      <div class="box-card" style="border: 2px solid #059669;">
+        <h4 style="margin-bottom:8px; font-size:0.95rem; color:#065f46;">2. Input Hasil Jimpitan & Pengeluaran Malam Ini</h4>
+        
+        <div id="jimpitan-locked-msg" class="lock-alert">
+          🔒 <b>Menu Terkunci:</b> Hanya petugas yang namanya sudah diabsen <b>HADIR (H)</b> pada tanggal ini yang dapat menginput hasil jimpitan dan pengeluaran ronda.
+        </div>
+
+        <div id="jimpitan-unlocked-form" style="display:none;">
+          <div class="unlock-badge" id="info-petugas-hadir">
+            ✅ Akses Terbuka untuk Petugas Hadir
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Nama Petugas Pencatat (Wajib Hadir Malam Ini)</label>
+            <select id="jimpitan-petugas" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Transaksi Kas Jimpitan</label>
+            <select id="jimpitan-jenis" class="form-control" onchange="toggleFormJimpitan()">
+              <option value="MASUK">➕ Pendapatan Hasil Jimpitan (Uang Masuk)</option>
+              <option value="KELUAR">➖ Pengeluaran Ronda (Kopi, Rokok, Baterai, dll)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Nominal Uang (Rp)</label>
+            <input type="number" id="jimpitan-nominal" class="form-control" placeholder="Contoh: 45000" />
+          </div>
+
+          <div class="form-group">
+            <label id="label-ket-jimpitan">Keterangan Hasil Jimpitan</label>
+            <input type="text" id="jimpitan-keterangan" class="form-control" placeholder="Contoh: Hasil keliling Blok A - D" />
+          </div>
+
+          <button class="btn-primary btn-success" onclick="simpanTransaksiJimpitan()">💾 Simpan & Buat Struk Setoran</button>
+        </div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0;">
+          <h5 style="font-size:0.82rem; color:#334155; margin-bottom:6px;">Catatan Jimpitan Tanggal Terpilih:</h5>
+          <div id="list-jimpitan-harian"></div>
+        </div>
+
+        <button class="btn-wa" onclick="kirimLaporanWA()">📲 Bagikan Laporan Absen & Jimpitan ke Grup WA</button>
+      </div>
+    </div>
+    <!-- ================= HALAMAN 2: JADWAL & PEMBAGIAN REGU BULANAN ================= -->
+    <div id="page-jadwal" class="page-view">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openPage('page-home')">← Menu</button>
+        <h2>Jadwal & Pembagian Regu</h2>
+      </div>
+
+      <!-- Notifikasi Mode Warga -->
+      <div id="jadwal-readonly-banner" class="readonly-notice">
+        👁️ <b>Mode Lihat (Warga):</b> Jadwal ronda rutin setiap <b>Sabtu Malam Minggu</b>. Untuk mengatur petugas Minggu Ke-1 s/d Ke-5, silakan <a href="javascript:void(0)" onclick="openLoginModal()" style="font-weight:700; color:#1d4ed8;">Login sebagai Pengurus RT</a>.
+      </div>
+
+      <!-- Pilihan Bulan & Minggu Jaga -->
+      <div class="box-card">
+        <div class="form-group">
+          <label>Pilih Bulan & Tahun Jadwal Ronda</label>
+          <input type="month" id="jadwal-bulan" class="form-control" onchange="onChangeBulanJadwal()" />
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Minggu Jaga (Sabtu Malam Minggu)</label>
+          <select id="jadwal-minggu-ke" class="form-control" onchange="renderJadwalRegu()"></select>
+        </div>
+
+        <!-- Panel Khusus Pengurus RT untuk Mengatur Petugas Minggu Terpilih -->
+        <div id="jadwal-admin-editor" style="display:none; background:#f8fafc; border:1.5px dashed #4338ca; border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:0.82rem; font-weight:800; color:#312e81; margin-bottom:6px;">
+            🛠️ Pengaturan Petugas (<span id="label-edit-minggu">Minggu Ke-1</span>)
+          </div>
+          <p style="font-size:0.74rem; color:#475569; margin-bottom:8px;">
+            Pilih warga untuk ditambahkan ke jadwal minggu ini, atau salin jadwal dari bulan sebelumnya:
+          </p>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <select id="select-tambah-petugas-minggu" class="form-control" style="font-size:0.82rem; padding:8px;"></select>
+            <button class="btn-primary btn-success" style="width:auto; padding:0 14px; font-size:0.8rem;" onclick="tambahPetugasKeMinggu()">+ Tambah</button>
+          </div>
+          <button class="btn-primary" style="background:#4338ca; font-size:0.78rem; padding:8px;" onclick="salinJadwalBulanLalu()">
+            📋 Salin Semua Jadwal Minggu 1–5 dari Bulan Sebelumnya
+          </button>
+        </div>
+
+        <h4 style="font-size:0.88rem; color:#1e293b; margin-bottom:8px;" id="judul-daftar-petugas-minggu">
+          Daftar Petugas Ronda:
+        </h4>
+        <div id="list-jadwal-regu"></div>
+
+        <button class="btn-wa" onclick="kirimJadwalBulananWA()">📲 Bagikan Jadwal Ronda Bulan Ini ke Grup WA</button>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 3: DATA WARGA ================= -->
+    <div id="page-warga" class="page-view">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openPage('page-home')">← Menu</button>
+        <h2>Data Warga & Regu</h2>
+      </div>
+
+      <!-- Notice Untuk Warga Biasa -->
+      <div id="warga-readonly-banner" class="readonly-notice">
+        🔒 <b>Mode Lihat Saja (Warga):</b> Penambahan, pengeditan, dan penghapusan data warga hanya dapat dilakukan oleh <b>Ketua RT, Sekretaris, Bendahara, atau Kepala Seksi Keamanan</b>.
+        <button class="btn-primary" style="margin-top:8px; padding:8px; font-size:0.8rem;" onclick="openLoginModal()">🔑 Login Pengurus RT untuk Kelola Data</button>
+      </div>
+
+      <!-- FORM TAMBAH / EDIT WARGA (HANYA TAMPIL UNTUK PENGURUS) -->
+      <div id="warga-admin-panel" class="box-card" style="display:none; border: 2px solid #4338ca;">
+        <h4 id="form-warga-title" style="margin-bottom:10px; font-size:0.92rem; color:#312e81;">➕ Tambah Warga Baru</h4>
+        <input type="hidden" id="edit-warga-id" value="" />
+
+        <div class="form-group">
+          <label>Nama Lengkap Warga</label>
+          <input type="text" id="warga-nama" class="form-control" placeholder="Contoh: Bpk. Ahmad" />
+        </div>
+        <div class="form-group">
+          <label>Blok / Nomor Rumah</label>
+          <input type="text" id="warga-blok" class="form-control" placeholder="Contoh: Blok C2 No. 10" />
+        </div>
+        <div class="form-group">
+          <label>Regu Utama (Minggu Ke-)</label>
+          <select id="warga-regu" class="form-control">
+            <option value="Minggu Ke-1">Minggu Ke-1</option>
+            <option value="Minggu Ke-2">Minggu Ke-2</option>
+            <option value="Minggu Ke-3">Minggu Ke-3</option>
+            <option value="Minggu Ke-4">Minggu Ke-4</option>
+            <option value="Minggu Ke-5">Minggu Ke-5</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-batal-edit-warga" class="btn-primary" style="background:#64748b; display:none;" onclick="batalEditWarga()">Batal</button>
+          <button id="btn-simpan-warga" class="btn-primary btn-success" onclick="simpanDataWarga()">+ Simpan Data Warga</button>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h4 style="margin-bottom:10px; font-size:0.9rem;">Daftar Warga Terdaftar (<span id="total-warga-count">0</span>)</h4>
+        <div id="list-master-warga"></div>
+      </div>
+    </div>
+    <!-- ================= HALAMAN 4: TRANSPARANSI KAS, STRUK & BACKUP ================= -->
+    <div id="page-rekap" class="page-view">
+      <div class="top-bar">
+        <button class="btn-back" onclick="openPage('page-home')">← Menu</button>
+        <h2>Kas Jimpitan, Struk & Backup</h2>
+      </div>
+
+      <!-- KARTU TRANSPARANSI KAS JIMPITAN (TERBUKA UNTUK SEMUA WARGA) -->
+      <div class="kas-summary-card">
+        <div class="kas-saldo-box">
+          <span>Sisa Uang Kas Jimpitan Saat Ini</span>
+          <h3 id="kas-sisa-saldo">Rp 0</h3>
+        </div>
+        <div class="kas-detail-grid">
+          <div class="kas-detail-item">
+            <small>Total Pendapatan Jimpitan</small>
+            <strong id="kas-total-masuk">Rp 0</strong>
+          </div>
+          <div class="kas-detail-item">
+            <small>Total Pengeluaran Ronda</small>
+            <strong id="kas-total-keluar">Rp 0</strong>
+          </div>
+        </div>
+        <button class="btn-wa" style="background:#ffffff; color:#065f46; margin-top:12px;" onclick="kirimTransparansiKasWA()">
+          📢 Kirim Laporan Kas Jimpitan ke Grup Warga
+        </button>
+      </div>
+
+      <!-- PANEL PENGATURAN PENGURUS (TERSEMBUNYI JIKA LOGIN SEBAGAI WARGA) -->
+      <div id="rekap-admin-only" style="display:none;">
+        <div class="box-card" style="border: 1.5px solid #2563eb;">
+          <h4 style="margin-bottom:8px; font-size:0.9rem; color:#1e40af;">⚙️ Pengaturan Pengurus RT & Keamanan PIN</h4>
+          <div class="form-group">
+            <label>Nama Lingkungan / RT / RW</label>
+            <input type="text" id="set-nama-rt" class="form-control" placeholder="Contoh: POS KAMLING RT 04 / RW 02" />
+          </div>
+          <div class="form-group">
+            <label>Nama Bendahara RT Penerima Setoran</label>
+            <input type="text" id="set-nama-bendahara" class="form-control" placeholder="Contoh: Bpk. H. Sutrisno" />
+          </div>
+          <div class="form-group">
+            <label>PIN Login Pengurus (Ketua RT, Sekretaris, Bendahara, Keamanan)</label>
+            <input type="text" id="set-pin-pengurus" class="form-control" maxlength="8" placeholder="Default: 1234" />
+          </div>
+          <button class="btn-primary" onclick="simpanProfilRT()">Simpan Pengaturan & PIN</button>
+        </div>
+
+        <div class="box-card" style="border: 1.5px solid #6d28d9;">
+          <h4 style="margin-bottom:6px; font-size:0.92rem; color:#4c1d95;">💾 Backup & Restore Data (Excel & JSON)</h4>
+          <div class="grid-2-btn">
+            <button class="btn-primary btn-success" style="font-size:0.8rem;" onclick="exportKeExcelCSV()">📊 Export Excel (.CSV)</button>
+            <button class="btn-primary btn-purple" style="font-size:0.8rem;" onclick="backupKeJSON()">📥 Backup Penuh (.JSON)</button>
+          </div>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+            <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:6px; color:#334155;">Pulihkan Data dari File Backup (.JSON):</label>
+            <input type="file" id="file-restore-json" accept=".json" class="form-control" style="font-size:0.8rem; padding:7px;" onchange="restoreDariJSON(event)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- MUTASI & CETAK STRUK SETORAN -->
+      <div class="box-card">
+        <h4 style="margin-bottom:6px; font-size:0.92rem;">Rincian Kas & Struk Setoran Jimpitan</h4>
+        <div id="list-mutasi-jimpitan"></div>
+      </div>
+
+      <!-- REKAP KEHADIRAN & DENDA ALPHA -->
+      <div class="box-card">
+        <h4 style="margin-bottom:10px; font-size:0.92rem;">Rekap Kehadiran & Kas Denda Alpha</h4>
+        <div id="denda-admin-setting" class="form-group" style="display:none;">
+          <label>Nominal Denda Tidak Ronda (Rp)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="input-nominal-denda" class="form-control" value="25000" />
+            <button class="btn-primary" style="width:auto; padding:0 16px;" onclick="simpanNominalDenda()">Set</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <strong id="rekap-hadir" style="color:#16a34a;">0</strong>
+            <span>Total Hadir</span>
+          </div>
+          <div class="stat-box">
+            <strong id="rekap-izin" style="color:#d97706;">0</strong>
+            <span>Total Izin</span>
+          </div>
+          <div class="stat-box">
+            <strong id="rekap-alpha" style="color:#dc2626;">0</strong>
+            <span>Total Alpha</span>
+          </div>
+        </div>
+
+        <div style="background:#fef2f2; border:1px solid #fecaca; padding:12px; border-radius:12px; text-align:center;">
+          <div style="font-size:0.78rem; color:#991b1b; font-weight:700;">Total Kas Denda Alpha</div>
+          <div id="rekap-total-denda" style="font-size:1.3rem; font-weight:800; color:#dc2626;">Rp 0</div>
+        </div>
+      </div>
+
+      <!-- RIWAYAT ABSENSI -->
+      <div class="box-card">
+        <h4 style="margin-bottom:10px; font-size:0.9rem;">Riwayat Absensi Warga</h4>
+        <div id="list-riwayat-absen"></div>
+        <button id="btn-reset-all" class="btn-danger" style="width:100%; padding:10px; margin-top:12px; display:none;" onclick="resetSemuaData()">🗑️ Reset Semua Riwayat Absen & Kas</button>
+      </div>
+    </div>
+    <!-- ================= MODAL PILIH LOGIN PERAN ================= -->
+    <div id="modal-login" class="modal-overlay">
+      <div class="modal-box">
+        <h3 style="margin-bottom:4px; color:#1e293b;">🔑 Pilih Akses Masuk</h3>
+        <p style="font-size:0.78rem; color:#64748b; margin-bottom:14px;">Pengurus RT memiliki hak kelola Data Warga & Jadwal Regu</p>
+
+        <button class="role-option-btn" onclick="loginSebagaiWarga()">
+          <span>👤 Warga (Lihat Jadwal & Kas)</span>
+          <span style="font-size:0.72rem; color:#16a34a;">Tanpa PIN</span>
+        </button>
+
+        <div style="font-size:0.75rem; font-weight:700; color:#475569; text-align:left; margin:10px 0 6px;">LOGIN PENGURUS (WAJIB PIN):</div>
+
+        <button class="role-option-btn" onclick="pilihPeranPengurus('Ketua RT')">
+          <span>👑 Ketua RT</span>
+          <span style="font-size:0.72rem; color:#2563eb;">PIN →</span>
+        </button>
+
+        <button class="role-option-btn" onclick="pilihPeranPengurus('Sekretaris')">
+          <span>📝 Sekretaris</span>
+          <span style="font-size:0.72rem; color:#2563eb;">PIN →</span>
+        </button>
+
+        <button class="role-option-btn" onclick="pilihPeranPengurus('Bendahara')">
+          <span>💰 Bendahara</span>
+          <span style="font-size:0.72rem; color:#2563eb;">PIN →</span>
+        </button>
+
+        <button class="role-option-btn" onclick="pilihPeranPengurus('Kepala Seksi Keamanan')">
+          <span>🛡️ Kepala Seksi Keamanan</span>
+          <span style="font-size:0.72rem; color:#2563eb;">PIN →</span>
+        </button>
+
+        <div id="pin-input-box" style="display:none; background:#f1f5f9; padding:12px; border-radius:12px; margin-top:10px;">
+          <label id="pin-role-title" style="display:block; font-size:0.8rem; font-weight:700; margin-bottom:6px; color:#1e293b;">Masukkan PIN Pengurus:</label>
+          <input type="password" id="input-login-pin" class="form-control" placeholder="PIN (Default: 1234)" style="text-align:center; font-size:1rem; letter-spacing:3px; margin-bottom:8px;" />
+          <button class="btn-primary btn-success" onclick="verifikasiLoginPengurus()">Masuk Sekarang</button>
+        </div>
+
+        <button class="btn-primary" style="background:#64748b; margin-top:10px;" onclick="closeLoginModal()">Tutup</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL CETAK STRUK SETORAN JIMPITAN ================= -->
+    <div id="modal-struk" class="modal-overlay">
+      <div class="modal-box">
+        <div id="printable-struk-area" class="struk-paper">
+          <div class="struk-header">
+            <div style="font-weight:800; font-size:0.95rem;" id="struk-kop-rt">POS KAMLING RT 04 / RW 02</div>
+            <div style="font-size:0.75rem;">BUKTI SERAH TERIMA KAS JIMPITAN</div>
+            <div style="font-size:0.7rem; margin-top:2px;" id="struk-no-ref">NO: JMP-0000</div>
+          </div>
+
+          <div class="struk-row"><span>Tanggal:</span><strong id="struk-tanggal">-</strong></div>
+          <div class="struk-row"><span>Jam Input:</span><strong id="struk-jam">-</strong></div>
+          <div class="struk-row"><span>Jenis:</span><strong id="struk-jenis">-</strong></div>
+          <div class="struk-row"><span>Petugas Ronda:</span><strong id="struk-petugas">-</strong></div>
+          <div class="struk-row" style="flex-direction:column; margin-top:6px;">
+            <span>Keterangan:</span>
+            <strong id="struk-ket" style="margin-top:2px;">-</strong>
+          </div>
+
+          <div class="struk-total">
+            <span>NOMINAL:</span>
+            <span id="struk-nominal">Rp 0</span>
+          </div>
+
+          <div class="struk-row">
+            <span>Sisa Saldo Kas RT:</span>
+            <strong id="struk-saldo-akhir">Rp 0</strong>
+          </div>
+
+          <div class="struk-ttd">
+            <div>
+              <div>Petugas Ronda,</div>
+              <div style="margin-top:28px; font-weight:700;" id="struk-ttd-petugas">( ........ )</div>
+            </div>
+            <div>
+              <div>Bendahara RT,</div>
+              <div style="margin-top:28px; font-weight:700;" id="struk-ttd-bendahara">( ........ )</div>
+            </div>
+          </div>
+          <div style="text-align:center; font-size:0.68rem; margin-top:12px; color:#57534e;">
+            Dicetak via Sistem Absensi Ronda - AmandaStudio
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="window.print()">🖨️ Cetak Struk / Simpan PDF</button>
+        <button id="btn-wa-struk" class="btn-wa">📲 Kirim Struk ke WhatsApp Bendahara</button>
+        <button class="btn-primary" style="background:#64748b; margin-top:8px;" onclick="closeStrukModal()">Tutup</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL ATUR ALARM ================= -->
+    <div id="modal-alarm" class="modal-overlay">
+      <div class="modal-box">
+        <h3 style="margin-bottom:6px; color:#1e293b;">⏰ Pengingat Ronda Otomatis</h3>
+        <p style="font-size:0.8rem; color:#64748b; margin-bottom:14px;">Atur jam sirine/kentongan pengingat mulai ronda</p>
+        <div class="form-group">
+          <label>Jam Pengingat</label>
+          <input type="time" id="input-alarm-time" class="form-control" value="22:00" />
+        </div>
+        <div class="form-group">
+          <label>Status Alarm</label>
+          <select id="input-alarm-active" class="form-control">
+            <option value="true">Aktif</option>
+            <option value="false">Nonaktif</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button class="btn-primary" style="background:#64748b;" onclick="closeAlarmModal()">Batal</button>
+          <button class="btn-primary" onclick="saveAlarmSetting()">Simpan</button>
+        </div>
+        <button class="btn-primary btn-success" style="margin-top:8px;" onclick="bunyikanKentongan()">🔔 Tes Suara Kentongan</button>
+      </div>
+    </div>
+
+    <!-- MODAL BUNYI ALARM AKTIF -->
+    <div id="modal-ringing" class="modal-overlay">
+      <div class="modal-box">
+        <div style="font-size:3rem; margin-bottom:8px;">🚨</div>
+        <h3 style="color:#dc2626; margin-bottom:6px;">WAKTUNYA RONDA MALAM!</h3>
+        <p style="font-size:0.85rem; color:#334155; margin-bottom:16px;">Segera berkumpul di Pos Kamling untuk absensi dan pengumpulan jimpitan.</p>
+        <button class="btn-primary" style="background:#dc2626;" onclick="stopAlarm()">MATIKAN ALARM</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const defaultWarga = [
+      { id: 'W01', nama: 'Bpk. Hendra Wijaya', blok: 'Blok A1 / 01', regu: 'Minggu Ke-1' },
+      { id: 'W02', nama: 'Bpk. Slamet Riyadi', blok: 'Blok A1 / 05', regu: 'Minggu Ke-1' },
+      { id: 'W03', nama: 'Bpk. Agus Santoso', blok: 'Blok B2 / 03', regu: 'Minggu Ke-2' },
+      { id: 'W04', nama: 'Bpk. Dedi Kurniawan', blok: 'Blok B2 / 08', regu: 'Minggu Ke-2' },
+      { id: 'W05', nama: 'Bpk. Eko Prasetyo', blok: 'Blok C1 / 02', regu: 'Minggu Ke-3' },
+      { id: 'W06', nama: 'Bpk. Bambang Sutrisno', blok: 'Blok C1 / 09', regu: 'Minggu Ke-3' },
+      { id: 'W07', nama: 'Bpk. Rudi Hartono', blok: 'Blok D3 / 04', regu: 'Minggu Ke-4' },
+      { id: 'W08', nama: 'Bpk. Wahyu Hidayat', blok: 'Blok D3 / 11', regu: 'Minggu Ke-4' }
+    ];
+
+    let dataWarga = JSON.parse(localStorage.getItem('ronda_warga')) || defaultWarga;
+    let dataAbsensi = JSON.parse(localStorage.getItem('ronda_absensi')) || [];
+    let dataJimpitan = JSON.parse(localStorage.getItem('ronda_jimpitan')) || [];
+    let jadwalBulanan = JSON.parse(localStorage.getItem('ronda_jadwal_bulanan')) || {};
+    let nominalDenda = parseInt(localStorage.getItem('ronda_denda')) || 25000;
+    let alarmConfig = JSON.parse(localStorage.getItem('ronda_alarm')) || { active: false, time: '22:00' };
+    let profilRT = JSON.parse(localStorage.getItem('ronda_profil_rt')) || {
+      namaRT: 'POS KAMLING RT 04 / RW 02',
+      bendahara: 'Bendahara RT',
+      pinPengurus: '1234'
+    };
+
+    let currentRole = sessionStorage.getItem('ronda_active_role') || 'Warga';
+    let pendingAdminRole = '';
+
+    function isPengurus() {
+      return ['Ketua RT', 'Sekretaris', 'Bendahara', 'Kepala Seksi Keamanan'].includes(currentRole);
+    }
+
+    function saveAllData() {
+      localStorage.setItem('ronda_warga', JSON.stringify(dataWarga));
+      localStorage.setItem('ronda_absensi', JSON.stringify(dataAbsensi));
+      localStorage.setItem('ronda_jimpitan', JSON.stringify(dataJimpitan));
+      localStorage.setItem('ronda_jadwal_bulanan', JSON.stringify(jadwalBulanan));
+      localStorage.setItem('ronda_denda', nominalDenda.toString());
+      localStorage.setItem('ronda_alarm', JSON.stringify(alarmConfig));
+      localStorage.setItem('ronda_profil_rt', JSON.stringify(profilRT));
+    }
+
+    function applyRolePermissions() {
+      const roleLabel = document.getElementById('active-role-label');
+      const roleBar = document.getElementById('role-bar-box');
+
+      if (isPengurus()) {
+        roleLabel.innerText = `🛡️ ${currentRole} (Akses Kelola Penuh)`;
+        roleBar.style.borderLeftColor = '#059669';
+      } else {
+        roleLabel.innerText = `👤 Warga (Mode Lihat Daftar)`;
+        roleBar.style.borderLeftColor = '#2563eb';
+      }
+
+      document.getElementById('warga-admin-panel').style.display = isPengurus() ? 'block' : 'none';
+      document.getElementById('warga-readonly-banner').style.display = isPengurus() ? 'none' : 'block';
+      document.getElementById('jadwal-readonly-banner').style.display = isPengurus() ? 'none' : 'block';
+      document.getElementById('jadwal-admin-editor').style.display = isPengurus() ? 'block' : 'none';
+      document.getElementById('rekap-admin-only').style.display = isPengurus() ? 'block' : 'none';
+      document.getElementById('denda-admin-setting').style.display = isPengurus() ? 'block' : 'none';
+      document.getElementById('btn-reset-all').style.display = isPengurus() ? 'block' : 'none';
+    }
+
+    function openLoginModal() {
+      document.getElementById('pin-input-box').style.display = 'none';
+      document.getElementById('input-login-pin').value = '';
+      document.getElementById('modal-login').classList.add('show');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('modal-login').classList.remove('show');
+    }
+
+    function loginSebagaiWarga() {
+      currentRole = 'Warga';
+      sessionStorage.setItem('ronda_active_role', currentRole);
+      applyRolePermissions();
+      refreshCurrentPage();
+      closeLoginModal();
+    }
+
+    function pilihPeranPengurus(jabatan) {
+      pendingAdminRole = jabatan;
+      document.getElementById('pin-role-title').innerText = `Masukkan PIN untuk ${jabatan}:`;
+      document.getElementById('pin-input-box').style.display = 'block';
+      document.getElementById('input-login-pin').focus();
+    }
+
+    function verifikasiLoginPengurus() {
+      const pinInput = document.getElementById('input-login-pin').value.trim();
+      const pinBenar = profilRT.pinPengurus || '1234';
+
+      if (pinInput !== pinBenar) {
+        alert('❌ PIN Salah! Hubungi Ketua RT atau Sekretaris.');
+        return;
+      }
+
+      currentRole = pendingAdminRole;
+      sessionStorage.setItem('ronda_active_role', currentRole);
+      applyRolePermissions();
+      refreshCurrentPage();
+      closeLoginModal();
+      alert(`✅ Berhasil login sebagai ${currentRole}. Hak kelola Data Warga & Jadwal Regu aktif.`);
+    }
+
+    function refreshCurrentPage() {
+      const activeEl = document.querySelector('.page-view.active');
+      if (!activeEl) return;
+      const id = activeEl.id;
+      if (id === 'page-absensi') renderAbsensiList();
+      if (id === 'page-jadwal') onChangeBulanJadwal();
+      if (id === 'page-warga') renderMasterWarga();
+      if (id === 'page-rekap') renderRekap();
+    }
+
+    function openPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+      applyRolePermissions();
+
+      if (pageId === 'page-absensi') renderAbsensiList();
+      if (pageId === 'page-jadwal') onChangeBulanJadwal();
+      if (pageId === 'page-warga') renderMasterWarga();
+      if (pageId === 'page-rekap') renderRekap();
+    }
+    const namaBulanIndo = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    function getDaftarSabtuDalamBulan(ym) {
+      const [tahunStr, bulanStr] = ym.split('-');
+      const tahun = parseInt(tahunStr);
+      const bulanIndex = parseInt(bulanStr) - 1;
+      const daftarSabtu = [];
+
+      const date = new Date(tahun, bulanIndex, 1);
+      while (date.getMonth() === bulanIndex) {
+        if (date.getDay() === 6) {
+          const tgl = date.getDate();
+          const tglPad = tgl < 10 ? '0' + tgl : tgl;
+          daftarSabtu.push({
+            mingguKe: daftarSabtu.length + 1,
+            tanggalFull: `${ym}-${tglPad}`,
+            labelTanggal: `${tgl} ${namaBulanIndo[bulanIndex]} ${tahun}`
+          });
+        }
+        date.setDate(date.getDate() + 1);
+      }
+      return daftarSabtu;
+    }
+
+    function initTanggal() {
+      const now = new Date();
+      const today = now.toISOString().split('T')[0];
+      document.getElementById('absen-tanggal').value = today;
+
+      const ymNow = today.slice(0, 7);
+      document.getElementById('jadwal-bulan').value = ymNow;
+      onChangeBulanJadwal();
+    }
+
+    function renderAbsensiList() {
+      const tgl = document.getElementById('absen-tanggal').value;
+      const filterRegu = document.getElementById('absen-filter-regu').value;
+      const container = document.getElementById('list-absensi-warga');
+
+      const filtered = filterRegu === 'SEMUA'
+        ? dataWarga
+        : dataWarga.filter(w => w.regu === filterRegu);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="font-size:0.82rem; color:#64748b; text-align:center;">Tidak ada warga di regu ini.</p>';
+      } else {
+        container.innerHTML = filtered.map(w => {
+          const record = dataAbsensi.find(a => a.tanggal === tgl && a.wargaId === w.id);
+          const statusBadge = record
+            ? `<span class="badge badge-${record.status.toLowerCase()}">${record.status} (${record.jam})</span>`
+            : `<span style="font-size:0.72rem; color:#94a3b8;">Belum absen</span>`;
+
+          return `
+            <div class="item-row">
+              <div class="item-info">
+                <h4>[${w.id}] ${w.nama}</h4>
+                <p>${w.blok} • ${w.regu}</p>
+                <div style="margin-top:4px;">${statusBadge}</div>
+              </div>
+              <div class="status-btns">
+                <button class="st-h" onclick="catatAbsen('${w.id}', 'Hadir')">H</button>
+                <button class="st-i" onclick="catatAbsen('${w.id}', 'Izin')">I</button>
+                <button class="st-a" onclick="catatAbsen('${w.id}', 'Alpha')">A</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      cekAksesJimpitan(tgl);
+      renderJimpitanHarian(tgl);
+    }
+
+    function cekAksesJimpitan(tgl) {
+      const hadirList = dataAbsensi.filter(a => a.tanggal === tgl && a.status === 'Hadir');
+      const lockMsg = document.getElementById('jimpitan-locked-msg');
+      const unlockForm = document.getElementById('jimpitan-unlocked-form');
+      const selectPetugas = document.getElementById('jimpitan-petugas');
+
+      if (hadirList.length === 0) {
+        lockMsg.style.display = 'block';
+        unlockForm.style.display = 'none';
+        return;
+      }
+
+      lockMsg.style.display = 'none';
+      unlockForm.style.display = 'block';
+      document.getElementById('info-petugas-hadir').innerText =
+        `✅ Akses Terbuka (${hadirList.length} Petugas Hadir Malam Ini)`;
+
+      selectPetugas.innerHTML = hadirList.map(item => {
+        const w = dataWarga.find(x => x.id === item.wargaId);
+        const nama = w ? w.nama : item.wargaId;
+        return `<option value="${nama}">${nama} (${item.wargaId})</option>`;
+      }).join('');
+    }
+
+    function catatAbsen(wargaId, status) {
+      const tgl = document.getElementById('absen-tanggal').value;
+      if (!tgl) return alert('Pilih tanggal terlebih dahulu!');
+
+      const jam = new Date().toTimeString().slice(0, 5);
+      const idx = dataAbsensi.findIndex(a => a.tanggal === tgl && a.wargaId === wargaId);
+
+      if (idx > -1) {
+        dataAbsensi[idx].status = status;
+        dataAbsensi[idx].jam = jam;
+      } else {
+        dataAbsensi.push({ tanggal: tgl, wargaId, status, jam });
+      }
+
+      saveAllData();
+      renderAbsensiList();
+    }
+
+    function absenById() {
+      const input = document.getElementById('quick-id-input');
+      const kode = input.value.trim().toUpperCase();
+      const warga = dataWarga.find(w => w.id.toUpperCase() === kode);
+
+      if (!warga) return alert('ID Warga tidak ditemukan!');
+      catatAbsen(warga.id, 'Hadir');
+      input.value = '';
+      alert(`Berhasil! ${warga.nama} tercatat HADIR & dapat menginput jimpitan.`);
+    }
+    function toggleFormJimpitan() {
+      const jenis = document.getElementById('jimpitan-jenis').value;
+      const label = document.getElementById('label-ket-jimpitan');
+      const input = document.getElementById('jimpitan-keterangan');
+
+      if (jenis === 'MASUK') {
+        label.innerText = 'Keterangan Pendapatan Jimpitan';
+        input.placeholder = 'Contoh: Hasil keliling Blok A - D (42 rumah)';
+      } else {
+        label.innerText = 'Keterangan Pengeluaran Ronda (Wajib Jelas)';
+        input.placeholder = 'Contoh: Beli kopi, gula, & gorengan pos ronda';
+      }
+    }
+
+    function simpanTransaksiJimpitan() {
+      const tgl = document.getElementById('absen-tanggal').value;
+      const petugas = document.getElementById('jimpitan-petugas').value;
+      const jenis = document.getElementById('jimpitan-jenis').value;
+      const nominal = parseInt(document.getElementById('jimpitan-nominal').value);
+      const keterangan = document.getElementById('jimpitan-keterangan').value.trim();
+
+      if (!petugas) return alert('Hanya petugas yang hadir malam ini yang bisa menginput!');
+      if (!nominal || nominal <= 0) return alert('Masukkan nominal uang yang valid!');
+      if (!keterangan) return alert('Keterangan wajib diisi agar transparan bagi warga!');
+
+      const jam = new Date().toTimeString().slice(0, 5);
+      const newId = Date.now();
+      dataJimpitan.push({
+        id: newId,
+        tanggal: tgl,
+        jam,
+        petugas,
+        jenis,
+        nominal,
+        keterangan
+      });
+
+      document.getElementById('jimpitan-nominal').value = '';
+      document.getElementById('jimpitan-keterangan').value = '';
+      saveAllData();
+      renderJimpitanHarian(tgl);
+      bukaStrukSetoran(newId);
+    }
+
+    function renderJimpitanHarian(tgl) {
+      const container = document.getElementById('list-jimpitan-harian');
+      const list = dataJimpitan.filter(j => j.tanggal === tgl);
+
+      if (list.length === 0) {
+        container.innerHTML = '<p style="font-size:0.78rem; color:#94a3b8;">Belum ada catatan jimpitan/pengeluaran pada tanggal ini.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map(j => {
+        const isMasuk = j.jenis === 'MASUK';
+        const hapusBtn = isPengurus()
+          ? `<button class="btn-danger" onclick="hapusTransaksiJimpitan(${j.id})">Hapus</button>`
+          : '';
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              <h4 style="color:${isMasuk ? '#15803d' : '#dc2626'};">
+                ${isMasuk ? '+' : '-'} Rp ${j.nominal.toLocaleString('id-ID')}
+              </h4>
+              <p>${j.keterangan}</p>
+              <p style="font-size:0.7rem; color:#475569;">Petugas: <b>${j.petugas}</b> (${j.jam})</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <button class="btn-struk" onclick="bukaStrukSetoran(${j.id})">🧾 Struk</button>
+              ${hapusBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function hapusTransaksiJimpitan(id) {
+      if (!isPengurus()) return alert('Hanya Pengurus RT yang berhak menghapus transaksi!');
+      if (!confirm('Hapus catatan jimpitan ini?')) return;
+      dataJimpitan = dataJimpitan.filter(j => j.id !== id);
+      saveAllData();
+      renderAbsensiList();
+    }
+
+    function hitungSaldoJimpitan() {
+      const totalMasuk = dataJimpitan
+        .filter(j => j.jenis === 'MASUK')
+        .reduce((sum, j) => sum + j.nominal, 0);
+
+      const totalKeluar = dataJimpitan
+        .filter(j => j.jenis === 'KELUAR')
+        .reduce((sum, j) => sum + j.nominal, 0);
+
+      return { totalMasuk, totalKeluar, sisaSaldo: totalMasuk - totalKeluar };
+    }
+    function bukaStrukSetoran(transaksiId) {
+      const trx = dataJimpitan.find(j => j.id === transaksiId);
+      if (!trx) return;
+
+      const kas = hitungSaldoJimpitan();
+      const isMasuk = trx.jenis === 'MASUK';
+
+      document.getElementById('struk-kop-rt').innerText = profilRT.namaRT;
+      document.getElementById('struk-no-ref').innerText = 'NO REF: JMP-' + trx.id.toString().slice(-6);
+      document.getElementById('struk-tanggal').innerText = trx.tanggal;
+      document.getElementById('struk-jam').innerText = trx.jam + ' WIB';
+      document.getElementById('struk-jenis').innerText = isMasuk ? 'SETORAN JIMPITAN (+)' : 'PENGELUARAN RONDA (-)';
+      document.getElementById('struk-petugas').innerText = trx.petugas;
+      document.getElementById('struk-ket').innerText = trx.keterangan;
+      document.getElementById('struk-nominal').innerText = 'Rp ' + trx.nominal.toLocaleString('id-ID');
+      document.getElementById('struk-saldo-akhir').innerText = 'Rp ' + kas.sisaSaldo.toLocaleString('id-ID');
+      document.getElementById('struk-ttd-petugas').innerText = `(${trx.petugas})`;
+      document.getElementById('struk-ttd-bendahara').innerText = `(${profilRT.bendahara})`;
+
+      document.getElementById('btn-wa-struk').onclick = function () {
+        let pesan = `*STRUK BUKTI KAS JIMPITAN*\n*${profilRT.namaRT}*\n`;
+        pesan += `No Ref: JMP-${trx.id.toString().slice(-6)}\n`;
+        pesan += `Tanggal: ${trx.tanggal} (${trx.jam})\n`;
+        pesan += `Jenis: ${isMasuk ? 'Pendapatan Jimpitan' : 'Pengeluaran Ronda'}\n`;
+        pesan += `Petugas Ronda: ${trx.petugas}\n`;
+        pesan += `Keterangan: ${trx.keterangan}\n`;
+        pesan += `*Nominal: Rp ${trx.nominal.toLocaleString('id-ID')}*\n`;
+        pesan += `Sisa Saldo Kas RT: *Rp ${kas.sisaSaldo.toLocaleString('id-ID')}*\n`;
+        pesan += `Penerima: ${profilRT.bendahara}`;
+        window.open(`https://wa.me{encodeURIComponent(pesan)}`, '_blank');
+      };
+
+      document.getElementById('modal-struk').classList.add('show');
+    }
+
+    function closeStrukModal() {
+      document.getElementById('modal-struk').classList.remove('show');
+    }
+
+    function simpanProfilRT() {
+      if (!isPengurus()) return alert('Akses ditolak! Hanya Pengurus RT.');
+      const namaRT = document.getElementById('set-nama-rt').value.trim();
+      const bendahara = document.getElementById('set-nama-bendahara').value.trim();
+      const pinBaru = document.getElementById('set-pin-pengurus').value.trim();
+
+      if (namaRT) profilRT.namaRT = namaRT;
+      if (bendahara) profilRT.bendahara = bendahara;
+      if (pinBaru.length >= 4) {
+        profilRT.pinPengurus = pinBaru;
+      } else if (pinBaru.length > 0) {
+        return alert('PIN minimal 4 karakter!');
+      }
+
+      saveAllData();
+      alert(`Pengaturan berhasil disimpan oleh ${currentRole}!`);
+    }
+
+    function kirimLaporanWA() {
+      const tgl = document.getElementById('absen-tanggal').value;
+      const listHariIni = dataAbsensi.filter(a => a.tanggal === tgl);
+      const jimpitanHariIni = dataJimpitan.filter(j => j.tanggal === tgl);
+      const kas = hitungSaldoJimpitan();
+
+      if (listHariIni.length === 0 && jimpitanHariIni.length === 0) {
+        return alert('Belum ada data absensi maupun jimpitan pada tanggal ini.');
+      }
+
+      let teks = `*LAPORAN RONDA & JIMPITAN MALAM*\n*${profilRT.namaRT}*\nTanggal: ${tgl}\n\n`;
+      teks += `*A. KEHADIRAN PETUGAS:*\n`;
+      listHariIni.forEach((item, i) => {
+        const w = dataWarga.find(x => x.id === item.wargaId);
+        teks += `${i + 1}. ${w ? w.nama : item.wargaId} - *${item.status}* (${item.jam})\n`;
+      });
+
+      teks += `\n*B. HASIL JIMPITAN & PENGELUARAN:*\n`;
+      if (jimpitanHariIni.length === 0) {
+        teks += `- Tidak ada transaksi\n`;
+      } else {
+        jimpitanHariIni.forEach(j => {
+          const tanda = j.jenis === 'MASUK' ? '[+]' : '[-]';
+          teks += `${tanda} Rp ${j.nominal.toLocaleString('id-ID')} (${j.keterangan}) - _Petugas: ${j.petugas}_\n`;
+        });
+      }
+
+      teks += `\n*SISA SALDO KAS JIMPITAN SAAT INI:*\n*Rp ${kas.sisaSaldo.toLocaleString('id-ID')}*\n`;
+      window.open(`https://wa.me{encodeURIComponent(teks)}`, '_blank');
+    }
+
+    function kirimTransparansiKasWA() {
+      const kas = hitungSaldoJimpitan();
+      let teks = `*LAPORAN TRANSPARANSI KAS JIMPITAN*\n*${profilRT.namaRT}*\n\n`;
+      teks += `• Total Pendapatan Jimpitan: *Rp ${kas.totalMasuk.toLocaleString('id-ID')}*\n`;
+      teks += `• Total Pengeluaran Ronda: *Rp ${kas.totalKeluar.toLocaleString('id-ID')}*\n`;
+      teks += `• *SISA UANG JIMPITAN: Rp ${kas.sisaSaldo.toLocaleString('id-ID')}*\n\n`;
+      teks += `*5 Catatan Terakhir:*\n`;
+
+      const last5 = [...dataJimpitan].reverse().slice(0, 5);
+      if (last5.length === 0) {
+        teks += `- Belum ada transaksi tercatat.\n`;
+      } else {
+        last5.forEach(j => {
+          const jenisTxt = j.jenis === 'MASUK' ? 'Masuk' : 'Keluar';
+          teks += `• [${j.tanggal}] ${jenisTxt} Rp ${j.nominal.toLocaleString('id-ID')} - ${j.keterangan} (Oleh: ${j.petugas})\n`;
+        });
+      }
+      window.open(`https://wa.me{encodeURIComponent(teks)}`, '_blank');
+    }
+    function exportKeExcelCSV() {
+      const kas = hitungSaldoJimpitan();
+      let csv = '\uFEFF';
+      csv += `LAPORAN KAS JIMPITAN & ABSENSI RONDA - ${profilRT.namaRT}\n`;
+      csv += `Total Pendapatan Jimpitan,${kas.totalMasuk}\n`;
+      csv += `Total Pengeluaran Ronda,${kas.totalKeluar}\n`;
+      csv += `Sisa Saldo Kas Jimpitan,${kas.sisaSaldo}\n\n`;
+
+      csv += `=== RINCIAN TRANSAKSI JIMPITAN ===\n`;
+      csv += `Tanggal,Jam,Jenis,Nominal,Keterangan,Petugas Pencatat\n`;
+      dataJimpitan.forEach(j => {
+        const ketAman = `"${j.keterangan.replace(/"/g, '""')}"`;
+        const petugasAman = `"${j.petugas.replace(/"/g, '""')}"`;
+        csv += `${j.tanggal},${j.jam},${j.jenis},${j.nominal},${ketAman},${petugasAman}\n`;
+      });
+
+      csv += `\n=== RIWAYAT ABSENSI RONDA ===\n`;
+      csv += `Tanggal,Jam,ID Warga,Nama Warga,Status\n`;
+      dataAbsensi.forEach(a => {
+        const w = dataWarga.find(x => x.id === a.wargaId);
+        const nama = w ? `"${w.nama.replace(/"/g, '""')}"` : a.wargaId;
+        csv += `${a.tanggal},${a.jam},${a.wargaId},${nama},${a.status}\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const tglFile = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Laporan_Ronda_Jimpitan_${tglFile}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function backupKeJSON() {
+      const backupObj = {
+        app: 'Sistem Absensi Ronda - AmandaStudio',
+        exportedAt: new Date().toISOString(),
+        profilRT,
+        nominalDenda,
+        dataWarga,
+        dataAbsensi,
+        dataJimpitan,
+        jadwalBulanan
+      };
+
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const tglFile = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Backup_Ronda_${tglFile}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreDariJSON(event) {
+      if (!isPengurus()) return alert('Hanya Pengurus RT yang dapat merestore data!');
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.dataWarga || !parsed.dataAbsensi) {
+            return alert('Format file backup tidak valid!');
+          }
+          if (!confirm('Data saat ini akan digantikan dengan data dari file backup. Lanjutkan?')) return;
+
+          dataWarga = parsed.dataWarga || [];
+          dataAbsensi = parsed.dataAbsensi || [];
+          dataJimpitan = parsed.dataJimpitan || [];
+          jadwalBulanan = parsed.jadwalBulanan || {};
+          if (parsed.nominalDenda) nominalDenda = parsed.nominalDenda;
+          if (parsed.profilRT) profilRT = parsed.profilRT;
+
+          saveAllData();
+          renderRekap();
+          alert('✅ Data berhasil dipulihkan (Restore sukses)!');
+        } catch (err) {
+          alert('Gagal membaca file backup JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function pastikanJadwalBulanAda(ym) {
+      if (!jadwalBulanan[ym]) {
+        jadwalBulanan[ym] = { '1': [], '2': [], '3': [], '4': [], '5': [] };
+        dataWarga.forEach(w => {
+          const match = w.regu.match(/Minggu Ke-(\d)/);
+          if (match) {
+            const mKe = match[1];
+            if (jadwalBulanan[ym][mKe]) jadwalBulanan[ym][mKe].push(w.id);
+          }
+        });
+        saveAllData();
+      }
+    }
+
+    function onChangeBulanJadwal() {
+      const ymInput = document.getElementById('jadwal-bulan');
+      if (!ymInput.value) ymInput.value = new Date().toISOString().slice(0, 7);
+      const ym = ymInput.value;
+
+      pastikanJadwalBulanAda(ym);
+
+      const [tahunStr, bulanStr] = ym.split('-');
+      const namaBulan = namaBulanIndo[parseInt(bulanStr) - 1];
+      const daftarSabtu = getDaftarSabtuDalamBulan(ym);
+
+      const selectMinggu = document.getElementById('jadwal-minggu-ke');
+      const prevVal = selectMinggu.value || '1';
+
+      selectMinggu.innerHTML = daftarSabtu.map(item => `
+        <option value="${item.mingguKe}">
+          Minggu Ke-${item.mingguKe} ${namaBulan} ${tahunStr} (Sabtu, ${item.labelTanggal})
+        </option>
+      `).join('');
+
+      if (daftarSabtu.some(d => d.mingguKe.toString() === prevVal)) {
+        selectMinggu.value = prevVal;
+      }
+
+      renderJadwalRegu();
+    }
+
+    function renderJadwalRegu() {
+      const ym = document.getElementById('jadwal-bulan').value;
+      const mingguKe = document.getElementById('jadwal-minggu-ke').value || '1';
+      const container = document.getElementById('list-jadwal-regu');
+
+      const [tahunStr, bulanStr] = ym.split('-');
+      const namaBulan = namaBulanIndo[parseInt(bulanStr) - 1];
+      const daftarSabtu = getDaftarSabtuDalamBulan(ym);
+      const infoSabtu = daftarSabtu.find(d => d.mingguKe.toString() === mingguKe);
+
+      const judulText = `Minggu Ke-${mingguKe} ${namaBulan} ${tahunStr}`;
+      document.getElementById('judul-daftar-petugas-minggu').innerText =
+        `Petugas ${judulText}${infoSabtu ? ' • Malam Minggu (' + infoSabtu.labelTanggal + ')' : ''}:`;
+      document.getElementById('label-edit-minggu').innerText = judulText;
+
+      const listIds = (jadwalBulanan[ym] && jadwalBulanan[ym][mingguKe]) ? jadwalBulanan[ym][mingguKe] : [];
+
+      if (isPengurus()) {
+        const selectTambah = document.getElementById('select-tambah-petugas-minggu');
+        const belumMasuk = dataWarga.filter(w => !listIds.includes(w.id));
+        if (belumMasuk.length === 0) {
+          selectTambah.innerHTML = '<option value="">Semua warga sudah masuk minggu ini</option>';
+        } else {
+          selectTambah.innerHTML = belumMasuk.map(w =>
+            `<option value="${w.id}">[${w.id}] ${w.nama} (${w.blok})</option>`
+          ).join('');
+        }
+      }
+
+      if (listIds.length === 0) {
+        container.innerHTML = `<p style="font-size:0.82rem; color:#64748b; text-align:center;">Belum ada petugas ronda diatur untuk ${judulText}.</p>`;
+        return;
+      }
+
+      container.innerHTML = listIds.map((wId, idx) => {
+        const w = dataWarga.find(x => x.id === wId);
+        if (!w) return '';
+
+        const aksiPengurus = isPengurus()
+          ? `<button class="btn-danger" onclick="hapusPetugasDariMinggu('${w.id}')">Keluarkan</button>`
+          : `<span class="badge badge-hadir">Minggu Ke-${mingguKe}</span>`;
+
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              <h4>${idx + 1}. ${w.nama} (${w.id})</h4>
+              <p>${w.blok}</p>
+            </div>
+            ${aksiPengurus}
+          </div>
+        `;
+      }).join('');
+    }
+    function tambahPetugasKeMinggu() {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Ketua RT, Sekretaris, Bendahara, atau Kepala Seksi Keamanan.');
+      const ym = document.getElementById('jadwal-bulan').value;
+      const mingguKe = document.getElementById('jadwal-minggu-ke').value;
+      const wargaId = document.getElementById('select-tambah-petugas-minggu').value;
+
+      if (!wargaId) return alert('Tidak ada warga yang dipilih!');
+      pastikanJadwalBulanAda(ym);
+
+      if (!jadwalBulanan[ym][mingguKe].includes(wargaId)) {
+        jadwalBulanan[ym][mingguKe].push(wargaId);
+        saveAllData();
+        renderJadwalRegu();
+      }
+    }
+
+    function hapusPetugasDariMinggu(wargaId) {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Pengurus RT.');
+      const ym = document.getElementById('jadwal-bulan').value;
+      const mingguKe = document.getElementById('jadwal-minggu-ke').value;
+
+      if (jadwalBulanan[ym] && jadwalBulanan[ym][mingguKe]) {
+        jadwalBulanan[ym][mingguKe] = jadwalBulanan[ym][mingguKe].filter(id => id !== wargaId);
+        saveAllData();
+        renderJadwalRegu();
+      }
+    }
+
+    function salinJadwalBulanLalu() {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Pengurus RT.');
+      const ym = document.getElementById('jadwal-bulan').value;
+      const [tahunStr, bulanStr] = ym.split('-');
+      let tahun = parseInt(tahunStr);
+      let bulan = parseInt(bulanStr) - 1;
+      if (bulan === 0) {
+        bulan = 12;
+        tahun -= 1;
+      }
+      const ymLalu = `${tahun}-${bulan < 10 ? '0' + bulan : bulan}`;
+
+      if (!jadwalBulanan[ymLalu]) {
+        return alert(`Data jadwal bulan sebelumnya (${ymLalu}) belum tersedia untuk disalin.`);
+      }
+
+      if (!confirm(`Salin susunan petugas Minggu 1–5 dari bulan ${ymLalu} ke bulan ${ym}?`)) return;
+      jadwalBulanan[ym] = JSON.parse(JSON.stringify(jadwalBulanan[ymLalu]));
+      saveAllData();
+      renderJadwalRegu();
+      alert(`✅ Jadwal bulan ${ym} berhasil diperbarui dari bulan sebelumnya oleh ${currentRole}!`);
+    }
+
+    function kirimJadwalBulananWA() {
+      const ym = document.getElementById('jadwal-bulan').value;
+      const [tahunStr, bulanStr] = ym.split('-');
+      const namaBulan = namaBulanIndo[parseInt(bulanStr) - 1];
+      const daftarSabtu = getDaftarSabtuDalamBulan(ym);
+
+      let teks = `*JADWAL RONDA MALAM MINGGU*\n*${profilRT.namaRT}*\nPeriode: *${namaBulan} ${tahunStr}*\n\n`;
+
+      daftarSabtu.forEach(item => {
+        const ids = (jadwalBulanan[ym] && jadwalBulanan[ym][item.mingguKe]) ? jadwalBulanan[ym][item.mingguKe] : [];
+        teks += `*Minggu Ke-${item.mingguKe} (${item.labelTanggal}):*\n`;
+        if (ids.length === 0) {
+          teks += `- Belum diatur\n`;
+        } else {
+          ids.forEach((id, i) => {
+            const w = dataWarga.find(x => x.id === id);
+            teks += `${i + 1}. ${w ? w.nama : id} (${w ? w.blok : ''})\n`;
+          });
+        }
+        teks += `\n`;
+      });
+
+      window.open(`https://wa.me{encodeURIComponent(teks)}`, '_blank');
+    }
+    function renderMasterWarga() {
+      document.getElementById('total-warga-count').innerText = dataWarga.length;
+      const container = document.getElementById('list-master-warga');
+
+      container.innerHTML = dataWarga.map(w => {
+        const tombolAksi = isPengurus()
+          ? `<div style="display:flex; gap:5px;">
+              <button class="btn-edit" onclick="mulaiEditWarga('${w.id}')">Edit</button>
+              <button class="btn-danger" onclick="hapusWarga('${w.id}')">Hapus</button>
+            </div>`
+          : `<span class="badge badge-hadir">${w.regu}</span>`;
+
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              <h4>[${w.id}] ${w.nama}</h4>
+              <p>${w.blok} • Regu Utama: <b>${w.regu}</b></p>
+            </div>
+            ${tombolAksi}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function mulaiEditWarga(id) {
+      if (!isPengurus()) return;
+      const w = dataWarga.find(x => x.id === id);
+      if (!w) return;
+
+      document.getElementById('edit-warga-id').value = w.id;
+      document.getElementById('warga-nama').value = w.nama;
+      document.getElementById('warga-blok').value = w.blok;
+      document.getElementById('warga-regu').value = w.regu;
+
+      document.getElementById('form-warga-title').innerText = `✏️ Edit Data Warga [${w.id}]`;
+      document.getElementById('btn-simpan-warga').innerText = '💾 Update Data Warga';
+      document.getElementById('btn-batal-edit-warga').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function batalEditWarga() {
+      document.getElementById('edit-warga-id').value = '';
+      document.getElementById('warga-nama').value = '';
+      document.getElementById('warga-blok').value = '';
+      document.getElementById('form-warga-title').innerText = '➕ Tambah Warga Baru';
+      document.getElementById('btn-simpan-warga').innerText = '+ Simpan Data Warga';
+      document.getElementById('btn-batal-edit-warga').style.display = 'none';
+    }
+
+    function simpanDataWarga() {
+      if (!isPengurus()) {
+        return alert('Akses Ditolak! Hanya Ketua RT, Sekretaris, Bendahara, atau Kepala Seksi Keamanan.');
+      }
+
+      const editId = document.getElementById('edit-warga-id').value;
+      const nama = document.getElementById('warga-nama').value.trim();
+      const blok = document.getElementById('warga-blok').value.trim();
+      const regu = document.getElementById('warga-regu').value;
+
+      if (!nama || !blok) return alert('Nama dan Blok rumah wajib diisi!');
+
+      if (editId) {
+        const idx = dataWarga.findIndex(w => w.id === editId);
+        if (idx > -1) {
+          dataWarga[idx] = { id: editId, nama, blok, regu };
+        }
+        batalEditWarga();
+        alert(`Data warga berhasil diperbarui oleh ${currentRole}!`);
+      } else {
+        const maxNum = dataWarga.reduce((max, w) => {
+          const num = parseInt(w.id.replace(/\D/g, '')) || 0;
+          return num > max ? num : max;
+        }, 0) + 1;
+        const newId = 'W' + (maxNum < 10 ? '0' + maxNum : maxNum);
+        dataWarga.push({ id: newId, nama, blok, regu });
+        document.getElementById('warga-nama').value = '';
+        document.getElementById('warga-blok').value = '';
+        alert(`Warga baru [${newId}] berhasil ditambahkan oleh ${currentRole}!`);
+      }
+
+      saveAllData();
+      renderMasterWarga();
+    }
+
+    function hapusWarga(id) {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Pengurus RT.');
+      if (!confirm('Hapus data warga ini?')) return;
+      dataWarga = dataWarga.filter(w => w.id !== id);
+      saveAllData();
+      renderMasterWarga();
+    }
+
+    function renderRekap() {
+      document.getElementById('set-nama-rt').value = profilRT.namaRT;
+      document.getElementById('set-nama-bendahara').value = profilRT.bendahara;
+      document.getElementById('set-pin-pengurus').value = profilRT.pinPengurus || '1234';
+
+      const kas = hitungSaldoJimpitan();
+      document.getElementById('kas-sisa-saldo').innerText = 'Rp ' + kas.sisaSaldo.toLocaleString('id-ID');
+      document.getElementById('kas-total-masuk').innerText = 'Rp ' + kas.totalMasuk.toLocaleString('id-ID');
+      document.getElementById('kas-total-keluar').innerText = 'Rp ' + kas.totalKeluar.toLocaleString('id-ID');
+
+      const mutasiContainer = document.getElementById('list-mutasi-jimpitan');
+      if (dataJimpitan.length === 0) {
+        mutasiContainer.innerHTML = '<p style="font-size:0.82rem; color:#64748b; text-align:center;">Belum ada data pendapatan atau pengeluaran jimpitan.</p>';
+      } else {
+        mutasiContainer.innerHTML = [...dataJimpitan].reverse().map(j => {
+          const isMasuk = j.jenis === 'MASUK';
+          return `
+            <div class="item-row">
+              <div class="item-info">
+                <h4 style="color:${isMasuk ? '#15803d' : '#dc2626'};">
+                  ${isMasuk ? 'Pendapatan' : 'Pengeluaran'}: Rp ${j.nominal.toLocaleString('id-ID')}
+                </h4>
+                <p><b>Ket:</b> ${j.keterangan}</p>
+                <p style="font-size:0.72rem; color:#475569;">${j.tanggal} (${j.jam}) • Petugas: <b>${j.petugas}</b></p>
+              </div>
+              <button class="btn-struk" onclick="bukaStrukSetoran(${j.id})">🧾 Struk</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('input-nominal-denda').value = nominalDenda;
+      const jmlHadir = dataAbsensi.filter(a => a.status === 'Hadir').length;
+      const jmlIzin = dataAbsensi.filter(a => a.status === 'Izin').length;
+      const jmlAlpha = dataAbsensi.filter(a => a.status === 'Alpha').length;
+      const totalKasDenda = jmlAlpha * nominalDenda;
+
+      document.getElementById('rekap-hadir').innerText = jmlHadir;
+      document.getElementById('rekap-izin').innerText = jmlIzin;
+      document.getElementById('rekap-alpha').innerText = jmlAlpha;
+      document.getElementById('rekap-total-denda').innerText = 'Rp ' + totalKasDenda.toLocaleString('id-ID');
+
+      const container = document.getElementById('list-riwayat-absen');
+      if (dataAbsensi.length === 0) {
+        container.innerHTML = '<p style="font-size:0.82rem; color:#64748b; text-align:center;">Belum ada riwayat absensi.</p>';
+      } else {
+        container.innerHTML = [...dataAbsensi].reverse().map(a => {
+          const w = dataWarga.find(x => x.id === a.wargaId);
+          return `
+            <div class="item-row">
+              <div class="item-info">
+                <h4>${w ? w.nama : a.wargaId}</h4>
+                <p>${a.tanggal} • Pukul ${a.jam}</p>
+              </div>
+              <span class="badge badge-${a.status.toLowerCase()}">${a.status}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function simpanNominalDenda() {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Pengurus RT.');
+      nominalDenda = parseInt(document.getElementById('input-nominal-denda').value) || 0;
+      saveAllData();
+      renderRekap();
+      alert('Nominal denda diperbarui!');
+    }
+
+    function resetSemuaData() {
+      if (!isPengurus()) return alert('Akses Ditolak! Hanya Pengurus RT.');
+      if (!confirm('Yakin hapus seluruh riwayat absensi dan kas jimpitan?')) return;
+      dataAbsensi = [];
+      dataJimpitan = [];
+      saveAllData();
+      renderRekap();
+    }
+    let alarmInterval = null;
+    let audioCtx = null;
+    let sudahBunyiMenitIni = '';
+
+    function updateAlarmUI() {
+      document.getElementById('display-alarm-jam').innerText = `Pukul ${alarmConfig.time}`;
+      document.getElementById('status-alarm-text').innerText = alarmConfig.active
+        ? 'Alarm Aktif (Siaga Ronda)'
+        : 'Alarm Nonaktif';
+    }
+
+    function openAlarmModal() {
+      document.getElementById('input-alarm-time').value = alarmConfig.time;
+      document.getElementById('input-alarm-active').value = alarmConfig.active.toString();
+      document.getElementById('modal-alarm').classList.add('show');
+    }
+
+    function closeAlarmModal() {
+      document.getElementById('modal-alarm').classList.remove('show');
+    }
+
+    function saveAlarmSetting() {
+      alarmConfig.time = document.getElementById('input-alarm-time').value;
+      alarmConfig.active = document.getElementById('input-alarm-active').value === 'true';
+      saveAllData();
+      updateAlarmUI();
+      closeAlarmModal();
+    }
+
+    function bunyikanKentongan() {
+      document.getElementById('modal-ringing').classList.add('show');
+      if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
+
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const playBeat = () => {
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(280, audioCtx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.3);
+        };
+        playBeat();
+        alarmInterval = setInterval(playBeat, 600);
+      } catch (e) {}
+    }
+
+    function stopAlarm() {
+      document.getElementById('modal-ringing').classList.remove('show');
+      if (alarmInterval) clearInterval(alarmInterval);
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+      if (navigator.vibrate) navigator.vibrate(0);
+    }
+
+    setInterval(() => {
+      if (!alarmConfig.active) return;
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+      if (hhmm === alarmConfig.time && sudahBunyiMenitIni !== hhmm) {
+        sudahBunyiMenitIni = hhmm;
+        bunyikanKentongan();
+      }
+    }, 5000);
+
+    // Jalankan Inisialisasi Awal
+    initTanggal();
+    updateAlarmUI();
+    applyRolePermissions();
+  </script>
+<!-- Sticky Bottom Banner AdMob / Amazon -->
+<div id="sticky-banner-container" class="sticky-ad-banner">
+  <div id="admob-amazon-banner-slot" class="ad-slot-box">
+    <!-- Slot Iklan Banner 320x50 -->
+    <span>Ruang Iklan Banner (320x50)</span>
+  </div>
+</div>
+
+</body>
+</html>
